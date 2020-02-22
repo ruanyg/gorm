@@ -9,10 +9,6 @@ import (
 	"github.com/jinzhu/gorm/tests"
 )
 
-func TestOpen(t *testing.T) {
-	gorm.Open(mysql.Open("gorm:gorm@tcp(localhost:9910)/gorm?charset=utf8&parseTime=True"), nil)
-}
-
 var (
 	DB  *gorm.DB
 	err error
