@@ -2,9 +2,12 @@ package postgres
 
 import (
 	"database/sql"
+	"fmt"
 
 	"github.com/jinzhu/gorm"
 	"github.com/jinzhu/gorm/callbacks"
+	"github.com/jinzhu/gorm/migrator"
+	"github.com/jinzhu/gorm/schema"
 	_ "github.com/lib/pq"
 )
 
@@ -24,14 +27,54 @@ func (dialector Dialector) Initialize(db *gorm.DB) (err error) {
 	return
 }
 
-func (Dialector) Migrator() gorm.Migrator {
-	return nil
+func (dialector Dialector) Migrator(db *gorm.DB) gorm.Migrator {
+	return Migrator{migrator.Migrator{Config: migrator.Config{DB: db}}}
 }
 
-func (Dialector) BindVar(stmt *gorm.Statement, v interface{}) string {
+func (dialector Dialector) BindVar(stmt *gorm.Statement, v interface{}) string {
 	return "?"
 }
 
-func (Dialector) QuoteChars() [2]byte {
+func (dialector Dialector) QuoteChars() [2]byte {
 	return [2]byte{'"', '"'} // "name"
+}
+
+func (dialector Dialector) DataTypeOf(field *schema.Field) string {
+	switch field.DataType {
+	case schema.Bool:
+		return "boolean"
+	case schema.Int, schema.Uint:
+		if field.AutoIncrement {
+			switch {
+			case field.Size < 16:
+				return "smallserial"
+			case field.Size < 31:
+				return "serial"
+			default:
+				return "bigserial"
+			}
+		} else {
+			switch {
+			case field.Size < 16:
+				return "smallint"
+			case field.Size < 31:
+				return "integer"
+			default:
+				return "bigint"
+			}
+		}
+	case schema.Float:
+		return "decimal"
+	case schema.String:
+		if field.Size > 0 {
+			return fmt.Sprintf("varchar(%d)", field.Size)
+		}
+		return "text"
+	case schema.Time:
+		return "timestamp with time zone"
+	case schema.Bytes:
+		return "bytea"
+	}
+
+	return ""
 }
