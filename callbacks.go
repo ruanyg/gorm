@@ -15,12 +15,13 @@ import (
 func initializeCallbacks(db *DB) *callbacks {
 	return &callbacks{
 		processors: map[string]*processor{
-			"create": {db: db},
-			"query":  {db: db},
-			"update": {db: db},
-			"delete": {db: db},
-			"row":    {db: db},
-			"raw":    {db: db},
+			"create":   {db: db},
+			"query":    {db: db},
+			"update":   {db: db},
+			"delete":   {db: db},
+			"row":      {db: db},
+			"raw":      {db: db},
+			"scanrows": {db: db},
 		},
 	}
 }
@@ -70,6 +71,10 @@ func (cs *callbacks) Row() *processor {
 
 func (cs *callbacks) Raw() *processor {
 	return cs.processors["raw"]
+}
+
+func (cs *callbacks) ScanRows() *processor {
+	return cs.processors["scanrows"]
 }
 
 func (p *processor) Execute(db *DB) *DB {

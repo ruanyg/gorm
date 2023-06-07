@@ -80,4 +80,7 @@ func RegisterDefaultCallbacks(db *gorm.DB, config *Config) {
 	rawCallback := db.Callback().Raw()
 	rawCallback.Register("gorm:raw", RawExec)
 	rawCallback.Clauses = config.QueryClauses
+
+	scanRowsCallback := db.Callback().ScanRows()
+	scanRowsCallback.Clauses = config.QueryClauses
 }

@@ -585,6 +585,7 @@ func (db *DB) ScanRows(rows *sql.Rows, dest interface{}) error {
 		tx.Statement.ReflectValue = elem
 	}
 	Scan(rows, tx, ScanInitialized)
+	tx = tx.callbacks.ScanRows().Execute(tx)
 	return tx.Error
 }
 
