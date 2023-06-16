@@ -1,9 +1,9 @@
 package tests_test
 
 import (
-	"database/sql"
 	"encoding/json"
 	"errors"
+	"gopkg.inshopline.com/commons/sqlx"
 	"regexp"
 	"testing"
 

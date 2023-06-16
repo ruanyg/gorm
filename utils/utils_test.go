@@ -1,9 +1,9 @@
 package utils
 
 import (
-	"database/sql"
 	"database/sql/driver"
 	"errors"
+	"gopkg.inshopline.com/commons/sqlx"
 	"math"
 	"strings"
 	"testing"

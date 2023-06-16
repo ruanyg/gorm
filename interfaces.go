@@ -2,7 +2,7 @@ package gorm
 
 import (
 	"context"
-	"database/sql"
+	"gopkg.inshopline.com/commons/sqlx"
 
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/schema"

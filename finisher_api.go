@@ -1,9 +1,9 @@
 package gorm
 
 import (
-	"database/sql"
 	"errors"
 	"fmt"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"strings"
 	"sync"

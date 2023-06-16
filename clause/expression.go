@@ -1,9 +1,9 @@
 package clause
 
 import (
-	"database/sql"
 	"database/sql/driver"
 	"go/ast"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 )
 

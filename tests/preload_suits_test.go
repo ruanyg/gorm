@@ -1,8 +1,8 @@
 package tests_test
 
 import (
-	"database/sql"
 	"encoding/json"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"sort"
 	"sync/atomic"

@@ -1,7 +1,7 @@
 package tests_test
 
 import (
-	"database/sql"
+	"gopkg.inshopline.com/commons/sqlx"
 	"testing"
 	"time"
 

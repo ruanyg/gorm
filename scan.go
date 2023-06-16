@@ -1,8 +1,8 @@
 package gorm
 
 import (
-	"database/sql"
 	"database/sql/driver"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"time"
 

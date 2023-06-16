@@ -2,8 +2,8 @@ package gorm
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
+	"gopkg.inshopline.com/commons/sqlx"
 	"sort"
 	"sync"
 	"time"

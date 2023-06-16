@@ -1,7 +1,7 @@
 package migrator
 
 import (
-	"database/sql"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 )
 

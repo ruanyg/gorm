@@ -1,8 +1,8 @@
 package clause_test
 
 import (
-	"database/sql"
 	"fmt"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"sync"
 	"testing"
