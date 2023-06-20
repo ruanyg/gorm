@@ -157,6 +157,13 @@ func (p *processor) Execute(db *DB) *DB {
 	return db
 }
 
+func (p *processor) BasicExecute(db *DB) *DB {
+	for _, f := range p.fns {
+		f(db)
+	}
+	return db
+}
+
 func (p *processor) Get(name string) func(*DB) {
 	for i := len(p.callbacks) - 1; i >= 0; i-- {
 		if v := p.callbacks[i]; v.name == name && !v.remove {
