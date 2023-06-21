@@ -1,7 +1,7 @@
 package tests
 
 import (
-	"gopkg.inshopline.com/commons/sqlx"
+	"database/sql"
 	"time"
 
 	"gorm.io/gorm"

@@ -2,9 +2,9 @@ package schema
 
 import (
 	"context"
+	"database/sql"
 	"database/sql/driver"
 	"fmt"
-	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"strconv"
 	"strings"

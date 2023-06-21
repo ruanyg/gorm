@@ -1,9 +1,9 @@
 package gorm
 
 import (
+	"database/sql"
 	"database/sql/driver"
 	"encoding/json"
-	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 
 	"github.com/jinzhu/now"

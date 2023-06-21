@@ -1,8 +1,6 @@
 package migrator
 
-import (
-	"gopkg.inshopline.com/commons/sqlx"
-)
+import "database/sql"
 
 // TableType table type implements TableType interface
 type TableType struct {

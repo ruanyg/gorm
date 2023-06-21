@@ -2,6 +2,7 @@ package gorm
 
 import (
 	"context"
+	sqlo "database/sql"
 	"gopkg.inshopline.com/commons/sqlx"
 
 	"gorm.io/gorm/clause"
@@ -33,7 +34,7 @@ type ParamsFilter interface {
 // ConnPool db conns pool interface
 type ConnPool interface {
 	PrepareContext(ctx context.Context, query string) (*sql.Stmt, error)
-	ExecContext(ctx context.Context, query string, args ...interface{}) (sql.Result, error)
+	ExecContext(ctx context.Context, query string, args ...interface{}) (sqlo.Result, error)
 	QueryContext(ctx context.Context, query string, args ...interface{}) (*sql.Rows, error)
 	QueryRowContext(ctx context.Context, query string, args ...interface{}) *sql.Row
 }
@@ -46,12 +47,12 @@ type SavePointerDialectorInterface interface {
 
 // TxBeginner tx beginner
 type TxBeginner interface {
-	BeginTx(ctx context.Context, opts *sql.TxOptions) (*sql.Tx, error)
+	BeginTx(ctx context.Context, opts *sqlo.TxOptions) (*sql.Tx, error)
 }
 
 // ConnPoolBeginner conn pool beginner
 type ConnPoolBeginner interface {
-	BeginTx(ctx context.Context, opts *sql.TxOptions) (ConnPool, error)
+	BeginTx(ctx context.Context, opts *sqlo.TxOptions) (ConnPool, error)
 }
 
 // TxCommitter tx committer
@@ -80,7 +81,7 @@ type GetDBConnector interface {
 // Rows rows interface
 type Rows interface {
 	Columns() ([]string, error)
-	ColumnTypes() ([]*sql.ColumnType, error)
+	ColumnTypes() ([]*sqlo.ColumnType, error)
 	Next() bool
 	Scan(dest ...interface{}) error
 	Err() error

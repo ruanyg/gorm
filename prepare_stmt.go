@@ -2,6 +2,7 @@ package gorm
 
 import (
 	"context"
+	sqlo "database/sql"
 	"gopkg.inshopline.com/commons/sqlx"
 	"sync"
 )
@@ -112,7 +113,7 @@ func (db *PreparedStmtDB) prepare(ctx context.Context, conn ConnPool, isTransact
 	return cacheStmt, nil
 }
 
-func (db *PreparedStmtDB) BeginTx(ctx context.Context, opt *sql.TxOptions) (ConnPool, error) {
+func (db *PreparedStmtDB) BeginTx(ctx context.Context, opt *sqlo.TxOptions) (ConnPool, error) {
 	if beginner, ok := db.ConnPool.(TxBeginner); ok {
 		tx, err := beginner.BeginTx(ctx, opt)
 		return &PreparedStmtTX{PreparedStmtDB: db, Tx: tx}, err
@@ -120,7 +121,7 @@ func (db *PreparedStmtDB) BeginTx(ctx context.Context, opt *sql.TxOptions) (Conn
 	return nil, ErrInvalidTransaction
 }
 
-func (db *PreparedStmtDB) ExecContext(ctx context.Context, query string, args ...interface{}) (result sql.Result, err error) {
+func (db *PreparedStmtDB) ExecContext(ctx context.Context, query string, args ...interface{}) (result sqlo.Result, err error) {
 	stmt, err := db.prepare(ctx, db.ConnPool, false, query)
 	if err == nil {
 		result, err = stmt.ExecContext(ctx, args...)
@@ -176,7 +177,7 @@ func (tx *PreparedStmtTX) Rollback() error {
 	return ErrInvalidTransaction
 }
 
-func (tx *PreparedStmtTX) ExecContext(ctx context.Context, query string, args ...interface{}) (result sql.Result, err error) {
+func (tx *PreparedStmtTX) ExecContext(ctx context.Context, query string, args ...interface{}) (result sqlo.Result, err error) {
 	stmt, err := tx.PreparedStmtDB.prepare(ctx, tx.Tx, true, query)
 	if err == nil {
 		result, err = tx.Tx.StmtContext(ctx, stmt.Stmt).ExecContext(ctx, args...)

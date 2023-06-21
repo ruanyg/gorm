@@ -1,8 +1,8 @@
 package tests_test
 
 import (
+	"database/sql"
 	"errors"
-	"gopkg.inshopline.com/commons/sqlx"
 	"testing"
 
 	"gorm.io/gorm"

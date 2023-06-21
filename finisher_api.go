@@ -1,6 +1,7 @@
 package gorm
 
 import (
+	sqlo "database/sql"
 	"errors"
 	"fmt"
 	"gopkg.inshopline.com/commons/sqlx"
@@ -624,7 +625,7 @@ var (
 // Transaction start a transaction as a block, return error will rollback, otherwise to commit. Transaction executes an
 // arbitrary number of commands in fc within a transaction. On success the changes are committed; if an error occurs
 // they are rolled back.
-func (db *DB) Transaction(fc func(tx *DB) error, opts ...*sql.TxOptions) (err error) {
+func (db *DB) Transaction(fc func(tx *DB) error, opts ...*sqlo.TxOptions) (err error) {
 	panicked := true
 
 	if committer, ok := db.Statement.ConnPool.(TxCommitter); ok && committer != nil {
@@ -669,11 +670,11 @@ func (db *DB) Transaction(fc func(tx *DB) error, opts ...*sql.TxOptions) (err er
 }
 
 // Begin begins a transaction with any transaction options opts
-func (db *DB) Begin(opts ...*sql.TxOptions) *DB {
+func (db *DB) Begin(opts ...*sqlo.TxOptions) *DB {
 	var (
 		// clone statement
 		tx  = db.getInstance().Session(&Session{Context: db.Statement.Context, NewDB: db.clone == 1})
-		opt *sql.TxOptions
+		opt *sqlo.TxOptions
 		err error
 	)
 

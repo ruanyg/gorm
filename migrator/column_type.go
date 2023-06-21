@@ -1,26 +1,26 @@
 package migrator
 
 import (
-	"gopkg.inshopline.com/commons/sqlx"
+	sqlo "database/sql"
 	"reflect"
 )
 
 // ColumnType column type implements ColumnType interface
 type ColumnType struct {
-	SQLColumnType      *sql.ColumnType
-	NameValue          sql.NullString
-	DataTypeValue      sql.NullString
-	ColumnTypeValue    sql.NullString
-	PrimaryKeyValue    sql.NullBool
-	UniqueValue        sql.NullBool
-	AutoIncrementValue sql.NullBool
-	LengthValue        sql.NullInt64
-	DecimalSizeValue   sql.NullInt64
-	ScaleValue         sql.NullInt64
-	NullableValue      sql.NullBool
+	SQLColumnType      *sqlo.ColumnType
+	NameValue          sqlo.NullString
+	DataTypeValue      sqlo.NullString
+	ColumnTypeValue    sqlo.NullString
+	PrimaryKeyValue    sqlo.NullBool
+	UniqueValue        sqlo.NullBool
+	AutoIncrementValue sqlo.NullBool
+	LengthValue        sqlo.NullInt64
+	DecimalSizeValue   sqlo.NullInt64
+	ScaleValue         sqlo.NullInt64
+	NullableValue      sqlo.NullBool
 	ScanTypeValue      reflect.Type
-	CommentValue       sql.NullString
-	DefaultValueValue  sql.NullString
+	CommentValue       sqlo.NullString
+	DefaultValueValue  sqlo.NullString
 }
 
 // Name returns the name or alias of the column.

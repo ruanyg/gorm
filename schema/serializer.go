@@ -3,11 +3,11 @@ package schema
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"database/sql/driver"
 	"encoding/gob"
 	"encoding/json"
 	"fmt"
-	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"strings"
 	"sync"

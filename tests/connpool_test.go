@@ -2,6 +2,7 @@ package tests_test
 
 import (
 	"context"
+	sqlo "database/sql"
 	"gopkg.inshopline.com/commons/sqlx"
 	"os"
 	"reflect"
@@ -22,7 +23,7 @@ func (c *wrapperTx) PrepareContext(ctx context.Context, query string) (*sql.Stmt
 	return c.Tx.PrepareContext(ctx, query)
 }
 
-func (c *wrapperTx) ExecContext(ctx context.Context, query string, args ...interface{}) (sql.Result, error) {
+func (c *wrapperTx) ExecContext(ctx context.Context, query string, args ...interface{}) (sqlo.Result, error) {
 	c.conn.got = append(c.conn.got, query)
 	return c.Tx.ExecContext(ctx, query, args...)
 }
@@ -49,12 +50,12 @@ func (c *wrapperConnPool) Ping() error {
 
 // If you use BeginTx returned *sql.Tx as shown below then you can't record queries in a transaction.
 //
-//	func (c *wrapperConnPool) BeginTx(ctx context.Context, opts *sql.TxOptions) (*sql.Tx, error) {
+//	func (c *wrapperConnPool) BeginTx(ctx context.Context, opts *sqlo.TxOptions) (*sql.Tx, error) {
 //		 return c.db.BeginTx(ctx, opts)
 //	}
 //
 // You should use BeginTx returned gorm.Tx which could wrap *sql.Tx then you can record all queries.
-func (c *wrapperConnPool) BeginTx(ctx context.Context, opts *sql.TxOptions) (gorm.ConnPool, error) {
+func (c *wrapperConnPool) BeginTx(ctx context.Context, opts *sqlo.TxOptions) (gorm.ConnPool, error) {
 	tx, err := c.db.BeginTx(ctx, opts)
 	if err != nil {
 		return nil, err
@@ -67,7 +68,7 @@ func (c *wrapperConnPool) PrepareContext(ctx context.Context, query string) (*sq
 	return c.db.PrepareContext(ctx, query)
 }
 
-func (c *wrapperConnPool) ExecContext(ctx context.Context, query string, args ...interface{}) (sql.Result, error) {
+func (c *wrapperConnPool) ExecContext(ctx context.Context, query string, args ...interface{}) (sqlo.Result, error) {
 	c.got = append(c.got, query)
 	return c.db.ExecContext(ctx, query, args...)
 }

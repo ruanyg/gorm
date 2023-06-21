@@ -2,11 +2,11 @@ package tests_test
 
 import (
 	"context"
+	"database/sql"
 	"database/sql/driver"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"regexp"
 	"strconv"

@@ -2,7 +2,7 @@ package schema_test
 
 import (
 	"context"
-	"gopkg.inshopline.com/commons/sqlx"
+	"database/sql"
 	"reflect"
 	"sync"
 	"testing"

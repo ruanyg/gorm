@@ -1,6 +1,6 @@
 package migrator
 
-import "gopkg.inshopline.com/commons/sqlx"
+import "database/sql"
 
 // Index implements gorm.Index interface
 type Index struct {

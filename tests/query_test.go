@@ -1,8 +1,8 @@
 package tests_test
 
 import (
+	"database/sql"
 	"fmt"
-	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"regexp"
 	"sort"
