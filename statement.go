@@ -104,7 +104,7 @@ func (stmt *Statement) QuoteTo(writer clause.Writer, field interface{}) {
 			write(v.Raw, v.Alias)
 		}
 	case clause.Column:
-		if v.Table != "" {
+		if v.Table != "" && stmt.DB.ColumnPrefix {
 			if v.Table == clause.CurrentTable {
 				write(v.Raw, stmt.Table)
 			} else {

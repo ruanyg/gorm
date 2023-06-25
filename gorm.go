@@ -59,6 +59,9 @@ type Config struct {
 	// Plugins registered plugins
 	Plugins map[string]Plugin
 
+	// ColumnPrefix add prefix to all columns with table name in SQL
+	ColumnPrefix bool
+
 	callbacks  *callbacks
 	cacheStore *sync.Map
 }
