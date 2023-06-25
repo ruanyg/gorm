@@ -2,9 +2,9 @@ package migrator
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"regexp"
 	"strings"

@@ -2,12 +2,13 @@ package migrator
 
 import (
 	sqlo "database/sql"
+	sql "gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 )
 
 // ColumnType column type implements ColumnType interface
 type ColumnType struct {
-	SQLColumnType      *sqlo.ColumnType
+	SQLColumnType      *sql.ColumnType
 	NameValue          sqlo.NullString
 	DataTypeValue      sqlo.NullString
 	ColumnTypeValue    sqlo.NullString

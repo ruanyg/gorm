@@ -8,3 +8,5 @@ gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230620104503-9af70348fc86 h1:6BJgdU
 gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230620104503-9af70348fc86/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
 gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621022836-58a5065f2c77 h1:9Xyyuuc/KA9zowmm7Mg4rHGx80oQO3Yc4mzDCCZ8fSk=
 gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621022836-58a5065f2c77/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
+gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621095619-a2ce43660109 h1:wKmoNNJMDs23Zi/TRUZvd4dt07wKbp6y/TwZr/QNk9U=
+gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621095619-a2ce43660109/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=

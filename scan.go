@@ -1,8 +1,9 @@
 package gorm
 
 import (
-	"database/sql"
+	sqlo "database/sql"
 	"database/sql/driver"
+	"gopkg.inshopline.com/commons/sqlx"
 	"reflect"
 	"time"
 
@@ -41,7 +42,7 @@ func scanIntoMap(mapValue map[string]interface{}, values []interface{}, columns 
 			mapValue[column] = reflectValue.Interface()
 			if valuer, ok := mapValue[column].(driver.Valuer); ok {
 				mapValue[column], _ = valuer.Value()
-			} else if b, ok := mapValue[column].(sql.RawBytes); ok {
+			} else if b, ok := mapValue[column].(sqlo.RawBytes); ok {
 				mapValue[column] = string(b)
 			}
 		} else {
@@ -170,8 +171,8 @@ func Scan(rows Rows, db *DB, mode ScanMode) {
 		*uint, *uint8, *uint16, *uint32, *uint64, *uintptr,
 		*float32, *float64,
 		*bool, *string, *time.Time,
-		*sql.NullInt32, *sql.NullInt64, *sql.NullFloat64,
-		*sql.NullBool, *sql.NullString, *sql.NullTime:
+		*sqlo.NullInt32, *sqlo.NullInt64, *sqlo.NullFloat64,
+		*sqlo.NullBool, *sqlo.NullString, *sqlo.NullTime:
 		for initialized || rows.Next() {
 			initialized = false
 			db.RowsAffected++
@@ -206,7 +207,7 @@ func Scan(rows Rows, db *DB, mode ScanMode) {
 
 			if len(columns) == 1 {
 				// Is Pluck
-				if _, ok := reflect.New(reflectValueType).Interface().(sql.Scanner); (reflectValueType != sch.ModelType && ok) || // is scanner
+				if _, ok := reflect.New(reflectValueType).Interface().(sqlo.Scanner); (reflectValueType != sch.ModelType && ok) || // is scanner
 					reflectValueType.Kind() != reflect.Struct || // is not struct
 					sch.ModelType.ConvertibleTo(schema.TimeReflectType) { // is time
 					sch = nil
@@ -257,9 +258,9 @@ func Scan(rows Rows, db *DB, mode ScanMode) {
 								continue
 							}
 						}
-						values[idx] = &sql.RawBytes{}
+						values[idx] = &sqlo.RawBytes{}
 					} else {
-						values[idx] = &sql.RawBytes{}
+						values[idx] = &sqlo.RawBytes{}
 					}
 				}
 			}
