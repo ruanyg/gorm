@@ -687,6 +687,13 @@ func (db *DB) Begin(opts ...*sqlo.TxOptions) *DB {
 		tx.Statement.ConnPool, err = beginner.BeginTx(tx.Statement.Context, opt)
 	case ConnPoolBeginner:
 		tx.Statement.ConnPool, err = beginner.BeginTx(tx.Statement.Context, opt)
+	case sql.Client:
+		client, sqlerr := beginner.BeginTx(tx.Statement.Context, opt)
+		if sqlDB, ok := client.(ConnPool); ok {
+			tx.Statement.ConnPool, err = sqlDB, sqlerr
+		} else {
+			err = ErrInvalidTransaction
+		}
 	default:
 		err = ErrInvalidTransaction
 	}

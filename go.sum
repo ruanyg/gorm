@@ -4,9 +4,5 @@ github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
 github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
-gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230620104503-9af70348fc86 h1:6BJgdUSoN1cTeuJ5f6dpHIlYDgIICznSavQXS3N/oMs=
-gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230620104503-9af70348fc86/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
-gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621022836-58a5065f2c77 h1:9Xyyuuc/KA9zowmm7Mg4rHGx80oQO3Yc4mzDCCZ8fSk=
-gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621022836-58a5065f2c77/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
-gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621095619-a2ce43660109 h1:wKmoNNJMDs23Zi/TRUZvd4dt07wKbp6y/TwZr/QNk9U=
-gopkg.inshopline.com/commons/sqlx v1.0.1-0.20230621095619-a2ce43660109/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
+gopkg.inshopline.com/commons/sqlx v1.1.0-rc.3.0.20231027085702-65c8ae4366bf h1:otRzzbs+5zCBd5huUokagz3NnjfgZnU0pR1IiZTQ1Oc=
+gopkg.inshopline.com/commons/sqlx v1.1.0-rc.3.0.20231027085702-65c8ae4366bf/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
