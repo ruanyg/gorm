@@ -1,6 +1,7 @@
 package callbacks
 
 import (
+	"context"
 	"fmt"
 	"reflect"
 	"sort"
@@ -10,6 +11,11 @@ import (
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/schema"
 	"gorm.io/gorm/utils"
+)
+
+const (
+	_DEFAULT_LIMIT_COUNT = 1000
+	_MAX_LIMIT_COUNT     = 10000
 )
 
 func Query(db *gorm.DB) {
@@ -261,8 +267,31 @@ func BuildQuerySQL(db *gorm.DB) {
 
 		db.Statement.AddClauseIfNotExists(clauseSelect)
 
+		if err := checkAndSetDefaultLimit(db.Statement); err != nil {
+			db.Logger.Error(context.Background(), "failed to query, got error: %v", err)
+			db.Statement.DB.AddError(err)
+			return
+		}
+
 		db.Statement.Build(db.Statement.BuildClauses...)
 	}
+}
+
+func checkAndSetDefaultLimit(stmt *gorm.Statement) error {
+	if stmt.SubClause {
+		return nil
+	}
+	if c, ok := stmt.Clauses[clause.Limit{}.Name()]; ok && c.Expression != nil {
+		if limit, ok := c.Expression.(clause.Limit); ok && limit.Limit != nil && *limit.Limit > _MAX_LIMIT_COUNT {
+			return fmt.Errorf("limit cannot exceed %d, actual limit value: %d", _MAX_LIMIT_COUNT, *limit.Limit)
+		}
+	}
+
+	limit := _DEFAULT_LIMIT_COUNT
+	limitClause := clause.Limit{Limit: &limit}
+	stmt.AddClauseIfNotExists(limitClause)
+
+	return nil
 }
 
 func Preload(db *gorm.DB) {

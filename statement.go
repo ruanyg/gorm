@@ -46,6 +46,7 @@ type Statement struct {
 	attrs                []interface{}
 	assigns              []interface{}
 	scopes               []func(*DB) *DB
+	SubClause            bool
 }
 
 type join struct {
@@ -229,6 +230,7 @@ func (stmt *Statement) AddVar(writer clause.Writer, vars ...interface{}) {
 				}
 			} else {
 				subdb.Statement.Vars = append(stmt.Vars, subdb.Statement.Vars...)
+				subdb.Statement.SubClause = true
 				subdb.callbacks.Query().Execute(subdb)
 			}
 
