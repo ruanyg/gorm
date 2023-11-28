@@ -6,7 +6,7 @@ require (
 	github.com/google/uuid v1.3.0
 	github.com/jinzhu/now v1.1.5
 	github.com/lib/pq v1.10.8
-	gopkg.inshopline.com/commons/sqlx v1.1.0-rc.4
+	gopkg.inshopline.com/commons/sqlx v1.1.1-rc.3
 	gorm.io/driver/mysql v1.5.0
 	gorm.io/driver/postgres v1.5.0
 	gorm.io/driver/sqlite v1.5.0

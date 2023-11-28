@@ -688,9 +688,12 @@ func (db *DB) Begin(opts ...*sqlo.TxOptions) *DB {
 	case ConnPoolBeginner:
 		tx.Statement.ConnPool, err = beginner.BeginTx(tx.Statement.Context, opt)
 	case sql.Client:
-		client, sqlerr := beginner.BeginTx(tx.Statement.Context, opt)
+		client, ctx, sqlerr := beginner.BeginTx(tx.Statement.Context, opt)
 		if sqlDB, ok := client.(ConnPool); ok {
 			tx.Statement.ConnPool, err = sqlDB, sqlerr
+			if ctx != nil {
+				tx.Statement.Context = ctx
+			}
 		} else {
 			err = ErrInvalidTransaction
 		}
@@ -709,6 +712,9 @@ func (db *DB) Begin(opts ...*sqlo.TxOptions) *DB {
 func (db *DB) Commit() *DB {
 	if committer, ok := db.Statement.ConnPool.(TxCommitter); ok && committer != nil && !reflect.ValueOf(committer).IsNil() {
 		db.AddError(committer.Commit())
+	} else if client, ok := db.Statement.ConnPool.(sql.ClientTx); ok && client != nil && !reflect.ValueOf(client).IsNil() {
+		_, _, err := client.Commit(db.Statement.Context, nil)
+		db.AddError(err)
 	} else {
 		db.AddError(ErrInvalidTransaction)
 	}
@@ -720,6 +726,11 @@ func (db *DB) Rollback() *DB {
 	if committer, ok := db.Statement.ConnPool.(TxCommitter); ok && committer != nil {
 		if !reflect.ValueOf(committer).IsNil() {
 			db.AddError(committer.Rollback())
+		}
+	} else if client, ok := db.Statement.ConnPool.(sql.ClientTx); ok && client != nil {
+		if !reflect.ValueOf(client).IsNil() {
+			_, _, err := client.Rollback(db.Statement.Context, nil)
+			db.AddError(err)
 		}
 	} else {
 		db.AddError(ErrInvalidTransaction)
