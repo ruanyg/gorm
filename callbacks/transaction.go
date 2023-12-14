@@ -8,6 +8,7 @@ func BeginTransaction(db *gorm.DB) {
 	if !db.Config.SkipDefaultTransaction && db.Error == nil {
 		if tx := db.Begin(); tx.Error == nil {
 			db.Statement.ConnPool = tx.Statement.ConnPool
+			db.Statement.Context = tx.Statement.Context
 			db.InstanceSet("gorm:started_transaction", true)
 		} else if tx.Error == gorm.ErrInvalidTransaction {
 			tx.Error = nil
