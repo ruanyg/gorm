@@ -275,6 +275,25 @@ func BuildQuerySQL(db *gorm.DB) {
 
 		db.Statement.Build(db.Statement.BuildClauses...)
 	}
+	writeRouteOnly(db.Statement)
+}
+
+func writeRouteOnly(stmt *gorm.Statement) {
+	if !stmt.WriteRouteOnly || stmt.SQL.Len() == 0 {
+		return
+	}
+	sql := stmt.SQL.String()
+	// check if exist sldb hints
+	if strings.Contains(sql, "hint: writeRouteOnly") {
+		return
+	}
+	builder := strings.Builder{}
+	builder.WriteString("/* ")
+	builder.WriteString("sldb hint: writeRouteOnly=true")
+	builder.WriteString(" */ ")
+	builder.WriteString(sql)
+	// replace to new sql
+	stmt.SQL = builder
 }
 
 func checkAndSetDefaultLimit(stmt *gorm.Statement) error {

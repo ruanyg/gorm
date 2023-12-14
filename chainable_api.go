@@ -467,3 +467,9 @@ func (db *DB) Raw(sql string, values ...interface{}) (tx *DB) {
 	}
 	return
 }
+
+func (db *DB) WriteRouteOnly() (tx *DB) {
+	tx = db.getInstance()
+	tx.Statement.WriteRouteOnly = true
+	return
+}

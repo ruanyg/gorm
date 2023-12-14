@@ -47,6 +47,7 @@ type Statement struct {
 	assigns              []interface{}
 	scopes               []func(*DB) *DB
 	SubClause            bool
+	WriteRouteOnly       bool
 }
 
 type join struct {

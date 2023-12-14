@@ -1,14 +1,6 @@
-github.com/go-sql-driver/mysql v1.7.1 h1:lUIinVbN1DY0xBg0eMOzmmtGoHwWBbvnWubQUrtU8EI=
-github.com/go-sql-driver/mysql v1.7.1/go.mod h1:OXbVy3sEdcQ2Doequ6Z5BW6fXNQTmx+9S1MCJN5yJMI=
 github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
 github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
-gopkg.inshopline.com/commons/sqlx v1.1.0-rc.4 h1:9gR5rPo5qzAz1WkZxcuFTGKsCbxL/figOEH0/of7UmA=
-gopkg.inshopline.com/commons/sqlx v1.1.0-rc.4/go.mod h1:7cFrOOLIQ5zKkghWoLy8Dr88sWtKswQJZvoJblumoz8=
-gopkg.inshopline.com/commons/sqlx v1.1.1-rc.1 h1:BLMyXdrRpoE1hh0Y0gjAgwsNxALWuSNyMY6xlEg8b2I=
-gopkg.inshopline.com/commons/sqlx v1.1.1-rc.1/go.mod h1:PleYPNYZaNfF0rqqrBw1Uv0+JCbaAkhGqqpl8RtUpbE=
-gopkg.inshopline.com/commons/sqlx v1.1.1-rc.2 h1:yQ2QOTNPzrDUr4q5DoxpSb0kuga1gOTMxfNP2PDzLgM=
-gopkg.inshopline.com/commons/sqlx v1.1.1-rc.2/go.mod h1:PleYPNYZaNfF0rqqrBw1Uv0+JCbaAkhGqqpl8RtUpbE=
-gopkg.inshopline.com/commons/sqlx v1.1.1-rc.3 h1:PHqQX/Eb4YmOXtFtSj3sHxxHjlXURP1e5Mr4gcsVB0k=
-gopkg.inshopline.com/commons/sqlx v1.1.1-rc.3/go.mod h1:PleYPNYZaNfF0rqqrBw1Uv0+JCbaAkhGqqpl8RtUpbE=
+gopkg.inshopline.com/commons/sqlx v1.1.2-rc h1:trxRI6UR1lIjg3sA4gp9TzdC2bTPXbUHEzlAeLURQjs=
+gopkg.inshopline.com/commons/sqlx v1.1.2-rc/go.mod h1:PleYPNYZaNfF0rqqrBw1Uv0+JCbaAkhGqqpl8RtUpbE=
