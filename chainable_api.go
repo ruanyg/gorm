@@ -473,3 +473,19 @@ func (db *DB) WriteRouteOnly() (tx *DB) {
 	tx.Statement.WriteRouteOnly = true
 	return
 }
+
+func (db *DB) SetCallerSkip(callerSkip int) (tx *DB) {
+	tx = db.getInstance()
+	tx.Statement.callerSkip = callerSkip
+	return
+}
+
+func (db *DB) SetSqlKey(sqlKey string) (tx *DB) {
+	tx = db.getInstance()
+	tx.Statement.sqlKey = sqlKey
+	return
+}
+
+func (db *DB) GetSqlKey() string {
+	return db.Statement.sqlKey
+}

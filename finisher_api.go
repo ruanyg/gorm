@@ -23,6 +23,7 @@ func (db *DB) Create(value interface{}) (tx *DB) {
 	}
 
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.Dest = value
 	return tx.callbacks.Create().Execute(tx)
 }
@@ -35,6 +36,7 @@ func (db *DB) CreateInBatches(value interface{}, batchSize int) (tx *DB) {
 	case reflect.Slice, reflect.Array:
 		var rowsAffected int64
 		tx = db.getInstance()
+		tx.Statement.generateSqlKey()
 
 		// the reflection length judgment of the optimized value
 		reflectLen := reflectValue.Len()
@@ -58,7 +60,9 @@ func (db *DB) CreateInBatches(value interface{}, batchSize int) (tx *DB) {
 		}
 
 		if tx.SkipDefaultTransaction || reflectLen <= batchSize {
-			tx.AddError(callFc(tx.Session(&Session{})))
+			newTx := tx.Session(&Session{})
+			newTx.SetSqlKey(tx.GetSqlKey())
+			tx.AddError(callFc(newTx))
 		} else {
 			tx.AddError(tx.Transaction(callFc))
 		}
@@ -66,6 +70,7 @@ func (db *DB) CreateInBatches(value interface{}, batchSize int) (tx *DB) {
 		tx.RowsAffected = rowsAffected
 	default:
 		tx = db.getInstance()
+		tx.Statement.generateSqlKey()
 		tx.Statement.Dest = value
 		tx = tx.callbacks.Create().Execute(tx)
 	}
@@ -75,6 +80,7 @@ func (db *DB) CreateInBatches(value interface{}, batchSize int) (tx *DB) {
 // Save updates value in database. If value doesn't contain a matching primary key, value is inserted.
 func (db *DB) Save(value interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.Dest = value
 
 	reflectValue := reflect.Indirect(reflect.ValueOf(value))
@@ -105,7 +111,7 @@ func (db *DB) Save(value interface{}) (tx *DB) {
 			tx.Statement.Selects = append(tx.Statement.Selects, "*")
 		}
 
-		updateTx := tx.callbacks.Update().Execute(tx.Session(&Session{Initialized: true}))
+		updateTx := tx.callbacks.Update().Execute(tx.Session(&Session{Initialized: true}).SetSqlKey(tx.GetSqlKey()))
 
 		if updateTx.Error == nil && updateTx.RowsAffected == 0 && !updateTx.DryRun && !selectedUpdate {
 			return tx.Clauses(clause.OnConflict{UpdateAll: true}).Create(value)
@@ -122,6 +128,7 @@ func (db *DB) First(dest interface{}, conds ...interface{}) (tx *DB) {
 	tx = db.Limit(1).Order(clause.OrderByColumn{
 		Column: clause.Column{Table: clause.CurrentTable, Name: clause.PrimaryKey},
 	})
+	tx.Statement.generateSqlKey()
 	if len(conds) > 0 {
 		if exprs := tx.Statement.BuildCondition(conds[0], conds[1:]...); len(exprs) > 0 {
 			tx.Statement.AddClause(clause.Where{Exprs: exprs})
@@ -135,6 +142,7 @@ func (db *DB) First(dest interface{}, conds ...interface{}) (tx *DB) {
 // Take finds the first record returned by the database in no specified order, matching given conditions conds
 func (db *DB) Take(dest interface{}, conds ...interface{}) (tx *DB) {
 	tx = db.Limit(1)
+	tx.Statement.generateSqlKey()
 	if len(conds) > 0 {
 		if exprs := tx.Statement.BuildCondition(conds[0], conds[1:]...); len(exprs) > 0 {
 			tx.Statement.AddClause(clause.Where{Exprs: exprs})
@@ -151,6 +159,7 @@ func (db *DB) Last(dest interface{}, conds ...interface{}) (tx *DB) {
 		Column: clause.Column{Table: clause.CurrentTable, Name: clause.PrimaryKey},
 		Desc:   true,
 	})
+	tx.Statement.generateSqlKey()
 	if len(conds) > 0 {
 		if exprs := tx.Statement.BuildCondition(conds[0], conds[1:]...); len(exprs) > 0 {
 			tx.Statement.AddClause(clause.Where{Exprs: exprs})
@@ -164,6 +173,7 @@ func (db *DB) Last(dest interface{}, conds ...interface{}) (tx *DB) {
 // Find finds all records matching given conditions conds
 func (db *DB) Find(dest interface{}, conds ...interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	if len(conds) > 0 {
 		if exprs := tx.Statement.BuildCondition(conds[0], conds[1:]...); len(exprs) > 0 {
 			tx.Statement.AddClause(clause.Where{Exprs: exprs})
@@ -183,6 +193,7 @@ func (db *DB) FindInBatches(dest interface{}, batchSize int, fc func(tx *DB, bat
 		rowsAffected int64
 		batch        int
 	)
+	tx.Statement.generateSqlKey()
 
 	// user specified offset or limit
 	var totalSize int
@@ -311,6 +322,7 @@ func (db *DB) FirstOrInit(dest interface{}, conds ...interface{}) (tx *DB) {
 	queryTx := db.Limit(1).Order(clause.OrderByColumn{
 		Column: clause.Column{Table: clause.CurrentTable, Name: clause.PrimaryKey},
 	})
+	queryTx.Statement.generateSqlKey()
 
 	if tx = queryTx.Find(dest, conds...); tx.RowsAffected == 0 {
 		if c, ok := tx.Statement.Clauses["WHERE"]; ok {
@@ -351,6 +363,7 @@ func (db *DB) FirstOrCreate(dest interface{}, conds ...interface{}) (tx *DB) {
 	queryTx := db.Session(&Session{}).Limit(1).Order(clause.OrderByColumn{
 		Column: clause.Column{Table: clause.CurrentTable, Name: clause.PrimaryKey},
 	})
+	queryTx.Statement.generateSqlKey()
 
 	result := queryTx.Find(dest, conds...)
 	if result.Error != nil {
@@ -399,6 +412,7 @@ func (db *DB) FirstOrCreate(dest interface{}, conds ...interface{}) (tx *DB) {
 // Update updates column with value using callbacks. Reference: https://gorm.io/docs/update.html#Update-Changed-Fields
 func (db *DB) Update(column string, value interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.Dest = map[string]interface{}{column: value}
 	return tx.callbacks.Update().Execute(tx)
 }
@@ -406,12 +420,14 @@ func (db *DB) Update(column string, value interface{}) (tx *DB) {
 // Updates updates attributes using callbacks. values must be a struct or map. Reference: https://gorm.io/docs/update.html#Update-Changed-Fields
 func (db *DB) Updates(values interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.Dest = values
 	return tx.callbacks.Update().Execute(tx)
 }
 
 func (db *DB) UpdateColumn(column string, value interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.Dest = map[string]interface{}{column: value}
 	tx.Statement.SkipHooks = true
 	return tx.callbacks.Update().Execute(tx)
@@ -419,6 +435,7 @@ func (db *DB) UpdateColumn(column string, value interface{}) (tx *DB) {
 
 func (db *DB) UpdateColumns(values interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.Dest = values
 	tx.Statement.SkipHooks = true
 	return tx.callbacks.Update().Execute(tx)
@@ -429,6 +446,7 @@ func (db *DB) UpdateColumns(values interface{}) (tx *DB) {
 // time if null.
 func (db *DB) Delete(value interface{}, conds ...interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	if len(conds) > 0 {
 		if exprs := tx.Statement.BuildCondition(conds[0], conds[1:]...); len(exprs) > 0 {
 			tx.Statement.AddClause(clause.Where{Exprs: exprs})
@@ -440,6 +458,7 @@ func (db *DB) Delete(value interface{}, conds ...interface{}) (tx *DB) {
 
 func (db *DB) Count(count *int64) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	if tx.Statement.Model == nil {
 		tx.Statement.Model = tx.Statement.Dest
 		defer func() {
@@ -502,6 +521,7 @@ func (db *DB) Count(count *int64) (tx *DB) {
 
 func (db *DB) Row() *sql.Row {
 	tx := db.getInstance().Set("rows", false)
+	tx.Statement.generateSqlKey()
 	tx = tx.callbacks.Row().Execute(tx)
 	row, ok := tx.Statement.Dest.(*sql.Row)
 	if !ok && tx.DryRun {
@@ -512,6 +532,7 @@ func (db *DB) Row() *sql.Row {
 
 func (db *DB) Rows() (*sql.Rows, error) {
 	tx := db.getInstance().Set("rows", true)
+	tx.Statement.generateSqlKey()
 	tx = tx.callbacks.Row().Execute(tx)
 	rows, ok := tx.Statement.Dest.(*sql.Rows)
 	if !ok && tx.DryRun && tx.Error == nil {
@@ -528,6 +549,7 @@ func (db *DB) Scan(dest interface{}) (tx *DB) {
 
 	tx = db.getInstance()
 	tx.Config = &config
+	tx.Statement.generateSqlKey()
 
 	if rows, err := tx.Rows(); err == nil {
 		if rows.Next() {
@@ -551,6 +573,7 @@ func (db *DB) Scan(dest interface{}) (tx *DB) {
 //	db.Model(&users).Pluck("age", &ages)
 func (db *DB) Pluck(column string, dest interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	if tx.Statement.Model != nil {
 		if tx.Statement.Parse(tx.Statement.Model) == nil {
 			if f := tx.Statement.Schema.LookUpField(column); f != nil {
@@ -572,6 +595,7 @@ func (db *DB) Pluck(column string, dest interface{}) (tx *DB) {
 
 func (db *DB) ScanRows(rows *sql.Rows, dest interface{}) error {
 	tx := db.getInstance()
+	tx.Statement.generateSqlKey()
 	if err := tx.Statement.Parse(dest); !errors.Is(err, schema.ErrUnsupportedDataType) {
 		tx.AddError(err)
 	}
@@ -759,6 +783,7 @@ func (db *DB) RollbackTo(name string) *DB {
 // Exec executes raw sql
 func (db *DB) Exec(sql string, values ...interface{}) (tx *DB) {
 	tx = db.getInstance()
+	tx.Statement.generateSqlKey()
 	tx.Statement.SQL = strings.Builder{}
 
 	if strings.Contains(sql, "@") {

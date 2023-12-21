@@ -5,8 +5,10 @@ import (
 	"database/sql"
 	"database/sql/driver"
 	"fmt"
+	"path"
 	"reflect"
 	"regexp"
+	"runtime"
 	"sort"
 	"strconv"
 	"strings"
@@ -48,6 +50,9 @@ type Statement struct {
 	scopes               []func(*DB) *DB
 	SubClause            bool
 	WriteRouteOnly       bool
+	DisableGenerateKey   bool
+	sqlKey               string
+	callerSkip           int
 }
 
 type join struct {
@@ -522,6 +527,7 @@ func (stmt *Statement) clone() *Statement {
 		Context:              stmt.Context,
 		RaiseErrorOnNotFound: stmt.RaiseErrorOnNotFound,
 		SkipHooks:            stmt.SkipHooks,
+		DisableGenerateKey:   stmt.DisableGenerateKey,
 	}
 
 	if stmt.SQL.Len() > 0 {
@@ -728,4 +734,21 @@ func (stmt *Statement) SelectAndOmitColumns(requireCreate, requireUpdate bool) (
 	}
 
 	return results, !notRestricted && len(stmt.Selects) > 0
+}
+
+func (stmt *Statement) generateSqlKey() {
+	if stmt.sqlKey != "" || stmt.DisableGenerateKey {
+		return
+	}
+	pc, file, _, _ := runtime.Caller(stmt.callerSkip + 2)
+	callerFuncName := runtime.FuncForPC(pc).Name()
+	filename := path.Base(file)
+	if strings.Contains(callerFuncName, ".") {
+		callerFuncName = callerFuncName[strings.LastIndex(callerFuncName, ".")+1:]
+	}
+	stmt.sqlKey = fmt.Sprintf("%s/%s", filename, callerFuncName)
+}
+
+func (stmt *Statement) GetSqlKey() string {
+	return stmt.sqlKey
 }
