@@ -62,6 +62,9 @@ type Config struct {
 	// ColumnPrefix add prefix to all columns with table name in SQL
 	ColumnPrefix bool
 
+	// name of datasource
+	DataSourceName string
+
 	callbacks  *callbacks
 	cacheStore *sync.Map
 }

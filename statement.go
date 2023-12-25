@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"database/sql/driver"
 	"fmt"
-	"path"
 	"reflect"
 	"regexp"
 	"runtime"
@@ -740,13 +739,16 @@ func (stmt *Statement) generateSqlKey() {
 	if stmt.sqlKey != "" || stmt.DisableGenerateKey {
 		return
 	}
-	pc, file, _, _ := runtime.Caller(stmt.callerSkip + 2)
-	callerFuncName := runtime.FuncForPC(pc).Name()
-	filename := path.Base(file)
-	if strings.Contains(callerFuncName, ".") {
-		callerFuncName = callerFuncName[strings.LastIndex(callerFuncName, ".")+1:]
+	pc, _, _, _ := runtime.Caller(stmt.callerSkip + 2)
+	funcName := runtime.FuncForPC(pc).Name()
+	if strings.Contains(funcName, "/") {
+		funcName = funcName[strings.LastIndex(funcName, "/")+1:]
+		sep := strings.Split(funcName, ".")
+		if len(sep) == 2 {
+			funcName = strings.Join(sep, "/")
+		}
 	}
-	stmt.sqlKey = fmt.Sprintf("%s/%s", filename, callerFuncName)
+	stmt.sqlKey = funcName
 }
 
 func (stmt *Statement) GetSqlKey() string {
