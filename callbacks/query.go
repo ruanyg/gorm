@@ -267,13 +267,18 @@ func BuildQuerySQL(db *gorm.DB) {
 
 		db.Statement.AddClauseIfNotExists(clauseSelect)
 
-		if err := checkAndSetDefaultLimit(db.Statement); err != nil {
+		addDefaultLimit, err := checkAndSetDefaultLimit(db.Statement)
+		if err != nil {
 			db.Logger.Error(context.Background(), "failed to query, got error: %v", err)
 			db.Statement.DB.AddError(err)
 			return
 		}
 
 		db.Statement.Build(db.Statement.BuildClauses...)
+
+		if addDefaultLimit {
+			db.Statement.Logger.Warn(db.Statement.Context, "no limit was found, will add default [limit %d] for sql: %s", _DEFAULT_LIMIT_COUNT, db.Statement.SQL.String())
+		}
 	}
 	writeRouteOnly(db.Statement)
 }
@@ -296,21 +301,25 @@ func writeRouteOnly(stmt *gorm.Statement) {
 	stmt.SQL = builder
 }
 
-func checkAndSetDefaultLimit(stmt *gorm.Statement) error {
-	if stmt.SubClause {
-		return nil
+func checkAndSetDefaultLimit(stmt *gorm.Statement) (addDefaultLimit bool, err error) {
+	if stmt.DisableSqlLimit || stmt.SubClause {
+		return
 	}
 	if c, ok := stmt.Clauses[clause.Limit{}.Name()]; ok && c.Expression != nil {
 		if limit, ok := c.Expression.(clause.Limit); ok && limit.Limit != nil && *limit.Limit > _MAX_LIMIT_COUNT {
-			return fmt.Errorf("limit cannot exceed %d, actual limit value: %d", _MAX_LIMIT_COUNT, *limit.Limit)
+			err = fmt.Errorf("limit cannot exceed %d, actual limit value: %d", _MAX_LIMIT_COUNT, *limit.Limit)
+			return
 		}
 	}
 
 	limit := _DEFAULT_LIMIT_COUNT
 	limitClause := clause.Limit{Limit: &limit}
-	stmt.AddClauseIfNotExists(limitClause)
+	if c, ok := stmt.Clauses[limitClause.Name()]; !ok || c.Expression == nil {
+		addDefaultLimit = true
+		stmt.AddClause(limitClause)
+	}
 
-	return nil
+	return
 }
 
 func Preload(db *gorm.DB) {

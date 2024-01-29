@@ -61,9 +61,10 @@ type Config struct {
 
 	// ColumnPrefix add prefix to all columns with table name in SQL
 	ColumnPrefix bool
-
 	// name of datasource
 	DataSourceName string
+	// DisableSqlLimit do not check sql limit and do not add default limit if no limit was found
+	DisableSqlLimit bool
 
 	callbacks  *callbacks
 	cacheStore *sync.Map
@@ -216,6 +217,10 @@ func Open(dialector Dialector, opts ...Option) (db *DB, err error) {
 		if pinger, ok := db.ConnPool.(interface{ Ping() error }); ok {
 			err = pinger.Ping()
 		}
+	}
+
+	if !config.DisableSqlLimit {
+		config.Logger.Warn(context.Background(), "sql limit switch is open, will check add default limit if no limit was found")
 	}
 
 	if err != nil {
