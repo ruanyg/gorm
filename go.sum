@@ -2,5 +2,5 @@ github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
 github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
-gopkg.inshopline.com/commons/sqlx v1.1.2-rc h1:trxRI6UR1lIjg3sA4gp9TzdC2bTPXbUHEzlAeLURQjs=
-gopkg.inshopline.com/commons/sqlx v1.1.2-rc/go.mod h1:PleYPNYZaNfF0rqqrBw1Uv0+JCbaAkhGqqpl8RtUpbE=
+gopkg.inshopline.com/commons/sqlx v1.1.2 h1:2aCdIrcHPe7XFSRki2GYHYskf9jvLmhZfoN4u8J//LE=
+gopkg.inshopline.com/commons/sqlx v1.1.2/go.mod h1:MyQXuANY47SB6ukPX7Xq1DKfUpt05m9YegUotz1L3Vc=
