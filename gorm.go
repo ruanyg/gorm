@@ -219,10 +219,6 @@ func Open(dialector Dialector, opts ...Option) (db *DB, err error) {
 		}
 	}
 
-	if !config.DisableSqlLimit {
-		config.Logger.Warn(context.Background(), "sql limit switch is open, will check add default limit if no limit was found")
-	}
-
 	if err != nil {
 		config.Logger.Error(context.Background(), "failed to initialize database, got error %v", err)
 	}

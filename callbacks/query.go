@@ -277,7 +277,7 @@ func BuildQuerySQL(db *gorm.DB) {
 		db.Statement.Build(db.Statement.BuildClauses...)
 
 		if addDefaultLimit {
-			db.Statement.Logger.Warn(db.Statement.Context, "no limit was found, will add default [limit %d] for sql: %s", _DEFAULT_LIMIT_COUNT, db.Statement.SQL.String())
+			db.Statement.Logger.Warn(db.Statement.Context, "no limit was found, will add default [limit %d] for sql: %s. you can close sql limit by setting gorm.disable-sql-limit=true", _DEFAULT_LIMIT_COUNT, db.Statement.SQL.String())
 		}
 	}
 	writeRouteOnly(db.Statement)
