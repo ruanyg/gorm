@@ -63,8 +63,8 @@ type Config struct {
 	ColumnPrefix bool
 	// name of datasource
 	DataSourceName string
-	// DisableSqlLimit do not check sql limit and do not add default limit if no limit was found
-	DisableSqlLimit bool
+	// EnableSqlLimit will check sql limit and add default limit if no limit was found
+	EnableSqlLimit bool
 
 	callbacks  *callbacks
 	cacheStore *sync.Map

@@ -302,7 +302,7 @@ func writeRouteOnly(stmt *gorm.Statement) {
 }
 
 func checkAndSetDefaultLimit(stmt *gorm.Statement) (addDefaultLimit bool, err error) {
-	if stmt.DisableSqlLimit || stmt.SubClause {
+	if !stmt.EnableSqlLimit || stmt.SubClause {
 		return
 	}
 	if c, ok := stmt.Clauses[clause.Limit{}.Name()]; ok && c.Expression != nil {
