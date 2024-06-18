@@ -1,6 +1,14 @@
+github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
 github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
-gopkg.inshopline.com/commons/sqlx v1.1.2 h1:2aCdIrcHPe7XFSRki2GYHYskf9jvLmhZfoN4u8J//LE=
-gopkg.inshopline.com/commons/sqlx v1.1.2/go.mod h1:MyQXuANY47SB6ukPX7Xq1DKfUpt05m9YegUotz1L3Vc=
+github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+github.com/stretchr/testify v1.8.4 h1:CcVxjf3Q8PM0mHUKJCdn+eZZtm5yQwehR5yeSVQQcUk=
+gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+gopkg.inshopline.com/commons/logx v1.0.3 h1:QHLSDGktRAeUBqHG8L0g6uneYT4n+kQTME3zeBloL7Y=
+gopkg.inshopline.com/commons/logx v1.0.3/go.mod h1:WYEZOzgukyqank5Sb90q8UkzGcg7U/tXyKyqPa3aYRI=
+gopkg.inshopline.com/commons/sqlx v1.1.4 h1:KnSZeZZtjbTyQsrUYofrTpbEyhbTG/OLvYbivXXTOc4=
+gopkg.inshopline.com/commons/sqlx v1.1.4/go.mod h1:Z/CCdsz3f+3eXIpJxfryvuOnlaSDQMvLVezEw3W7CcU=
+gopkg.inshopline.com/commons/utils v1.0.0 h1:/Bm6cu70+lbwLd+jJdVj9PGk3z/W1OIdo5POYWiarvU=
+gopkg.inshopline.com/commons/utils v1.0.0/go.mod h1:+uid3SSspIYl4Ph1o6qGIoptZwlhCIocmI0UpKmRtD0=
