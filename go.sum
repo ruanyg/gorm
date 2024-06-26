@@ -10,5 +10,4 @@ gopkg.inshopline.com/commons/logx v1.0.3 h1:QHLSDGktRAeUBqHG8L0g6uneYT4n+kQTME3z
 gopkg.inshopline.com/commons/logx v1.0.3/go.mod h1:WYEZOzgukyqank5Sb90q8UkzGcg7U/tXyKyqPa3aYRI=
 gopkg.inshopline.com/commons/sqlx v1.1.4 h1:KnSZeZZtjbTyQsrUYofrTpbEyhbTG/OLvYbivXXTOc4=
 gopkg.inshopline.com/commons/sqlx v1.1.4/go.mod h1:Z/CCdsz3f+3eXIpJxfryvuOnlaSDQMvLVezEw3W7CcU=
-gopkg.inshopline.com/commons/utils v1.0.0 h1:/Bm6cu70+lbwLd+jJdVj9PGk3z/W1OIdo5POYWiarvU=
-gopkg.inshopline.com/commons/utils v1.0.0/go.mod h1:+uid3SSspIYl4Ph1o6qGIoptZwlhCIocmI0UpKmRtD0=
+gopkg.inshopline.com/commons/utils v1.2.0 h1:uKoaeMK5bHpu/+ghgy2BFkgzHlt3BPCiVYgyw6yA8Ow=

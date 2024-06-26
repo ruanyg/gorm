@@ -65,6 +65,8 @@ type Config struct {
 	DataSourceName string
 	// EnableSqlLimit will check sql limit and add default limit if no limit was found
 	EnableSqlLimit bool
+	// db type
+	DBType string
 
 	callbacks  *callbacks
 	cacheStore *sync.Map

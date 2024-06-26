@@ -10,5 +10,5 @@ require (
 
 require (
 	gopkg.inshopline.com/commons/logx v1.0.3 // indirect
-	gopkg.inshopline.com/commons/utils v1.0.0 // indirect
+	gopkg.inshopline.com/commons/utils v1.2.0 // indirect
 )
