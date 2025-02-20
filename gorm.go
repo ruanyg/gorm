@@ -190,7 +190,7 @@ func Open(dialector Dialector, opts ...Option) (db *DB, err error) {
 		err = config.Dialector.Initialize(db)
 
 		if err != nil {
-			if db, err := db.DB(); err == nil {
+			if db, err := db.DB(); db != nil && err == nil {
 				_ = db.Close()
 			}
 		}
