@@ -746,6 +746,12 @@ func (stmt *Statement) generateSqlKey() {
 		sep := strings.Split(funcName, ".")
 		if len(sep) == 2 {
 			funcName = strings.Join(sep, "/")
+		} else if len(sep) == 3 {
+			owner := sep[1]
+			if len(owner) > 3 && strings.HasPrefix(owner, "(*") && strings.HasSuffix(owner, ")") {
+				owner = owner[2 : len(owner)-1]
+			}
+			funcName = fmt.Sprintf("%s/%s.%s", sep[0], owner, sep[2])
 		}
 	}
 	stmt.sqlKey = funcName
