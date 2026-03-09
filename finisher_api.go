@@ -670,6 +670,8 @@ func (db *DB) Transaction(fc func(tx *DB) error, opts ...*sqlo.TxOptions) (err e
 			}()
 		}
 		err = fc(db.Session(&Session{NewDB: db.clone == 1}))
+	} else if clientTx, ok := db.Statement.ConnPool.(sql.ClientTx); ok && clientTx != nil {
+		err = fc(db.Session(&Session{NewDB: db.clone == 1}))
 	} else {
 		tx := db.Begin(opts...)
 		if tx.Error != nil {

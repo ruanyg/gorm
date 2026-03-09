@@ -1,12 +1,14 @@
 module gorm.io/gorm/tests
 
-go 1.20
+go 1.21.0
+
+toolchain go1.24.5
 
 require (
 	github.com/google/uuid v1.3.0
 	github.com/jinzhu/now v1.1.5
 	github.com/lib/pq v1.10.8
-	gopkg.inshopline.com/commons/sqlx v1.1.2
+	gopkg.inshopline.com/commons/sqlx v1.1.6
 	gorm.io/driver/mysql v1.5.0
 	gorm.io/driver/postgres v1.5.0
 	gorm.io/driver/sqlite v1.5.0
